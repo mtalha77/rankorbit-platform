@@ -11,10 +11,13 @@
     "lint:undef": "eslint src/ --ext .js,.jsx --rule \"{}\" | grep no-undef || echo \"no undefined references\""
   },
   "dependencies": {
+    "@react-three/drei": "^9.117.3",
+    "@react-three/fiber": "^8.17.10",
     "@supabase/supabase-js": "^2.110.0",
     "eslint": "^8.57.1",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "gsap": "^3.12.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^7.18.1",
@@ -22,6 +25,7 @@
     "sonner": "^2.0.7",
     "standardwebhooks": "^1.0.0",
     "stripe": "^22.3.0",
+    "three": "^0.170.0",
     "web-push": "^3.6.7"
   },
   "devDependencies": {

@@ -1,7 +1,8 @@
 // ─── LANDING PAGE ────────────────────────────────────────────────────────────
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { T, FONT_B } from "../lib/theme";
+import { FONT_B } from "../lib/theme";
+import { O } from "../lib/landingOcean";
 import { api } from "../lib/api";
 import { planPrice } from "../lib/constants";
 import { STAFF_ROLES } from "../lib/helpers";
@@ -19,9 +20,12 @@ import {
   LandingPricing,
   LandingCheckoutModal,
   LandingPostPayGate,
-  LandingFinalCta,
   LandingFooter,
 } from "../components/landing";
+
+const OceanScene = lazy(() =>
+  import("../components/landing/OceanScene").then((m) => ({ default: m.OceanScene }))
+);
 
 export default function LandingPage({ user = null, focusPricing = false, billingFlag = null }) {
   const nav = useNavigate();
@@ -146,6 +150,7 @@ export default function LandingPage({ user = null, focusPricing = false, billing
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
   const lprice = (id) => planPrice(id, cfg);
 
   // Don't flash marketing / plan CTAs while bouncing staff to /admin.
@@ -154,33 +159,41 @@ export default function LandingPage({ user = null, focusPricing = false, billing
   const sessionId = searchParams.get("session_id") || "";
   const planFromUrl = searchParams.get("plan") || "";
 
+  const reducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
   return (
-    <div style={{ minHeight: "100vh", background: T.bg, fontFamily: FONT_B, color: T.ink, overflowX: "hidden" }}>
-      <LandingNav isMobile={isMobile} navSolid={navSolid} user={user} isStaff={isStaff} avatarLetter={avatarLetter} displayName={displayName} goDash={goDash} goLogin={goLogin} goSignup={goSignup} />
-      <main>
-        <LandingHero isMobile={isMobile} isTab={isTab} user={user} goDash={goDash} goSignup={goSignup} />
-        <LandingMarquee isMobile={isMobile} />
-        <LandingByTheNumbers isMobile={isMobile} />
-        <LandingAiDiscovery isMobile={isMobile} />
-        <LandingBento isMobile={isMobile} />
-        <LandingHowItWorks isMobile={isMobile} />
-        <LandingDashboardTour isMobile={isMobile} />
-        <LandingStories isMobile={isMobile} />
-        <LandingPricing
-          isMobile={isMobile}
-          isTab={isTab}
-          w={w}
-          user={user}
-          cfg={cfg}
-          lprice={lprice}
-          goPlan={goPlan}
-          planBusy={planBusy}
-          planErr={planErr}
-          billingFlag={billingFlag}
-        />
-        <LandingFinalCta isMobile={isMobile} user={user} goDash={goDash} goSignup={goSignup} />
-      </main>
-      <LandingFooter isMobile={isMobile} isTab={isTab} user={user} nav={nav} goDash={goDash} goLogin={goLogin} goSignup={goSignup} scrollPricing={scrollPricing} />
+    <div style={{ minHeight: "100vh", background: O.bg, fontFamily: FONT_B, color: O.ink, overflowX: "hidden", position: "relative" }}>
+      <Suspense fallback={null}>
+        <OceanScene reducedMotion={!!reducedMotion} isMobile={isMobile} />
+      </Suspense>
+      <div style={{ position: "relative", zIndex: 1 }}>
+        <LandingNav isMobile={isMobile} navSolid={navSolid} user={user} isStaff={isStaff} avatarLetter={avatarLetter} displayName={displayName} goDash={goDash} goLogin={goLogin} goSignup={goSignup} />
+        <main>
+          <LandingHero isMobile={isMobile} isTab={isTab} user={user} goDash={goDash} goSignup={goSignup} />
+          <LandingMarquee isMobile={isMobile} />
+          <LandingByTheNumbers isMobile={isMobile} />
+          <LandingAiDiscovery isMobile={isMobile} />
+          <LandingBento isMobile={isMobile} />
+          <LandingHowItWorks isMobile={isMobile} />
+          <LandingDashboardTour isMobile={isMobile} />
+          <LandingStories isMobile={isMobile} />
+          <LandingPricing
+            isMobile={isMobile}
+            isTab={isTab}
+            w={w}
+            user={user}
+            cfg={cfg}
+            lprice={lprice}
+            goPlan={goPlan}
+            planBusy={planBusy}
+            planErr={planErr}
+            billingFlag={billingFlag}
+          />
+        </main>
+        <LandingFooter isMobile={isMobile} isTab={isTab} user={user} nav={nav} goDash={goDash} goLogin={goLogin} goSignup={goSignup} scrollPricing={scrollPricing} />
+      </div>
       {checkoutPlanId && (
         <LandingCheckoutModal
           planId={checkoutPlanId}

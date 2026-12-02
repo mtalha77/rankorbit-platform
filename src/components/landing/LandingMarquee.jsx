@@ -1,9 +1,6 @@
-import { T, FONT_D } from "../../lib/theme";
+import { O, FONT_O } from "../../lib/landingOcean";
 
 const PHRASES = ["Get discovered by customers", "Get started now"];
-
-// Enough items so one copy is always wider than the viewport — otherwise
-// translateX(-50%) leaves a blank gap and the loop visibly jumps.
 const ITEMS_PER_COPY = 12;
 
 export function LandingMarquee({ isMobile }) {
@@ -14,12 +11,13 @@ export function LandingMarquee({ isMobile }) {
       role="presentation"
       style={{
         position: "relative",
-        background: T.ink,
-        borderTop: `1px solid rgba(255,255,255,.08)`,
-        borderBottom: `1px solid rgba(255,255,255,.08)`,
+        background: "rgba(1,6,13,.55)",
+        borderTop: `1px solid ${O.lineSoft}`,
+        borderBottom: `1px solid ${O.lineSoft}`,
         overflow: "hidden",
         padding: isMobile ? "12px 0" : "14px 0",
         marginTop: 0,
+        backdropFilter: "blur(8px)",
       }}
     >
       <div className="marqueeTrack" aria-hidden="true">
@@ -33,36 +31,20 @@ export function LandingMarquee({ isMobile }) {
               gap,
               paddingRight: gap,
               whiteSpace: "nowrap",
-              fontFamily: FONT_D,
+              fontFamily: FONT_O,
               fontSize: isMobile ? 13 : 15,
-              fontWeight: 700,
-              letterSpacing: ".02em",
+              fontWeight: 600,
+              letterSpacing: ".08em",
+              textTransform: "uppercase",
               color: "rgba(255,255,255,.88)",
             }}
           >
             {Array.from({ length: ITEMS_PER_COPY }, (_, i) => {
               const line = PHRASES[i % PHRASES.length];
               return (
-                <span
-                  key={`${copy}-${i}`}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap,
-                    flexShrink: 0,
-                  }}
-                >
-                  <span style={{ color: i % 2 === 0 ? "#fff" : T.green }}>{line}</span>
-                  <span
-                    style={{
-                      width: 6,
-                      height: 6,
-                      borderRadius: "50%",
-                      background: T.brand,
-                      flexShrink: 0,
-                      opacity: 0.9,
-                    }}
-                  />
+                <span key={`${copy}-${i}`} style={{ display: "inline-flex", alignItems: "center", gap, flexShrink: 0 }}>
+                  <span style={{ color: i % 2 === 0 ? "#fff" : O.cyan }}>{line}</span>
+                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: O.cyan, flexShrink: 0, opacity: 0.9, boxShadow: `0 0 8px ${O.cyan}` }} />
                 </span>
               );
             })}
