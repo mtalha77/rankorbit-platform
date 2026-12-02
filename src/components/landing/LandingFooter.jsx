@@ -137,6 +137,7 @@ export function LandingFooter({ isMobile, isTab, user, nav, goDash, goLogin, goS
 
   return (
     <footer
+      id="landing-footer"
       style={{
         background: "transparent",
         position: "relative",
@@ -180,15 +181,15 @@ export function LandingFooter({ isMobile, isTab, user, nav, goDash, goLogin, goS
       >
         {!isMobile && (
           <>
-            <OutlineMarqueeWord>VISIBILITY</OutlineMarqueeWord>
+            <OutlineMarqueeWord>DOMINATE</OutlineMarqueeWord>
             <MarqueeDot />
           </>
         )}
-        <OutlineMarqueeWord solid>LOCAL VISIBILITY</OutlineMarqueeWord>
+        <OutlineMarqueeWord solid>OWN YOUR MARKET</OutlineMarqueeWord>
         {!isMobile && (
           <>
             <MarqueeDot />
-            <OutlineMarqueeWord>VISIBILITY</OutlineMarqueeWord>
+            <OutlineMarqueeWord>DOMINATE</OutlineMarqueeWord>
           </>
         )}
       </div>

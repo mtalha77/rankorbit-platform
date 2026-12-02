@@ -6,10 +6,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const MAP_COUNT_DESKTOP = 7200;
-const MAP_COUNT_MOBILE = 3600;
-const DUST_COUNT_DESKTOP = 3200;
-const DUST_COUNT_MOBILE = 1400;
+const MAP_COUNT_DESKTOP = 6400;
+const MAP_COUNT_MOBILE = 3200;
+const DUST_COUNT_DESKTOP = 2400;
+const DUST_COUNT_MOBILE = 1000;
 /** Sample / desktop hero Orbit O world center — further right */
 const HERO_CX = 2.85;
 const HERO_CY = 0.12;
@@ -1010,8 +1010,12 @@ function OrbitOCloud({ mapData, pointerRef, dockRef, aiRef, orbitRef, driftRef, 
       (0.95 + sizeMul * 0.12) *
       (1 - aiForm * 0.25) *
       (1 - orbitForm * 0.12);
-    // Fade dotted cloud away over START GROWING TODAY (real icons live there)
-    points.current.material.opacity = Math.max(0, 1 - smoothstep(0.05, 0.85, cta) * 0.98);
+    // Brighter cloud; still fade out near footer
+    const heroSoft = 0.82 + dock * 0.1 + aiForm * 0.08 + orbitForm * 0.08;
+    points.current.material.opacity = Math.max(
+      0,
+      Math.min(1, heroSoft) * (1 - smoothstep(0.05, 0.85, cta) * 0.98)
+    );
     points.current.visible = points.current.material.opacity > 0.02;
     points.current.material.blending =
       pinClear > 0.4 || aiForm > 0.3 || orbitForm > 0.3
@@ -1026,10 +1030,10 @@ function OrbitOCloud({ mapData, pointerRef, dockRef, aiRef, orbitRef, driftRef, 
         <bufferAttribute attach="attributes-color" count={COUNT} array={colors} itemSize={3} />
       </bufferGeometry>
       <pointsMaterial
-        size={isMobile ? 0.034 : 0.03}
+        size={isMobile ? 0.032 : 0.028}
         vertexColors
         transparent
-        opacity={0.98}
+        opacity={0.9}
         depthWrite={false}
         blending={THREE.AdditiveBlending}
         sizeAttenuation
@@ -1077,7 +1081,7 @@ function DriftDust({ dockRef, isMobile = false }) {
     const p = dockRef.current || 0;
     ref.current.rotation.y = t * 0.012;
     ref.current.position.y = -p * 0.6 + Math.sin(t * 0.18) * 0.12;
-    ref.current.material.opacity = (isMobile ? 0.28 : 0.4) * (1 - p * 0.55);
+    ref.current.material.opacity = (isMobile ? 0.24 : 0.34) * (1 - p * 0.55);
   });
 
   return (
@@ -1087,10 +1091,10 @@ function DriftDust({ dockRef, isMobile = false }) {
         <bufferAttribute attach="attributes-color" count={dustCount} array={colors} itemSize={3} />
       </bufferGeometry>
       <pointsMaterial
-        size={isMobile ? 0.018 : 0.014}
+        size={isMobile ? 0.017 : 0.014}
         vertexColors
         transparent
-        opacity={isMobile ? 0.28 : 0.4}
+        opacity={isMobile ? 0.24 : 0.34}
         depthWrite={false}
         blending={THREE.AdditiveBlending}
         sizeAttenuation
@@ -1168,8 +1172,8 @@ export function OceanScene({ reducedMotion = false, isMobile = false }) {
       const aiSlot = document.getElementById("ai-icon-slot-0");
       const bento = document.getElementById("why-bento");
       const bentoSlot = document.getElementById("bento-orbit-slot");
-      const finalCta = document.getElementById("final-cta");
-      if (!hero || !numbers || !slot || !ai || !aiSlot || !bento || !bentoSlot || !finalCta) {
+      const footer = document.getElementById("landing-footer");
+      if (!hero || !numbers || !slot || !ai || !aiSlot || !bento || !bentoSlot || !footer) {
         return false;
       }
 
@@ -1231,12 +1235,12 @@ export function OceanScene({ reducedMotion = false, isMobile = false }) {
         })
       );
 
-      // Stage 4: Final CTA uses real icons — fade particles out (no dotted laptop)
+      // Fade particles out near footer (Final CTA card removed)
       triggers.push(
         ScrollTrigger.create({
-          trigger: finalCta,
-          start: isMobile ? "top 88%" : "top 82%",
-          end: isMobile ? "top 42%" : "top 38%",
+          trigger: footer,
+          start: isMobile ? "top 92%" : "top 88%",
+          end: isMobile ? "top 50%" : "top 45%",
           scrub: isMobile ? 0.45 : 0.35,
           onUpdate: (self) => {
             ctaRef.current = self.progress;
@@ -1333,15 +1337,15 @@ export function OceanScene({ reducedMotion = false, isMobile = false }) {
           inset: 0,
           zIndex: 1,
           pointerEvents: "none",
-          opacity: 0.35,
+          opacity: 0.28,
           backgroundImage: "radial-gradient(rgba(220,235,250,0.55) 0.6px, transparent 0.7px)",
-          backgroundSize: "18px 18px",
-          maskImage: "radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 75%)",
+          backgroundSize: "22px 22px",
+          maskImage: "radial-gradient(ellipse 70% 60% at 58% 38%, #000 15%, transparent 72%)",
+          WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 58% 38%, #000 15%, transparent 72%)",
         }}
       />
       <Canvas
-        dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+        dpr={isMobile ? [1, 1.15] : [1, 1.5]}
         camera={{
           position: isMobile ? [0, 0.05, 7.1] : [-0.2, 0.1, 6.6],
           fov: isMobile ? 50 : 42,
@@ -1351,9 +1355,16 @@ export function OceanScene({ reducedMotion = false, isMobile = false }) {
         gl={{ antialias: !isMobile, alpha: false, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
-          gl.toneMappingExposure = 1.05;
+          gl.toneMappingExposure = 1.02;
         }}
-        style={{ width: "100%", height: "100%", position: "relative", zIndex: 0 }}
+        style={{
+          width: "100%",
+          height: "100%",
+          position: "relative",
+          zIndex: 0,
+          opacity: mapData ? 1 : 0,
+          transition: "opacity .7s ease",
+        }}
       >
         <Suspense fallback={null}>
           <Scene

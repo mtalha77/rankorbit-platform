@@ -20,7 +20,6 @@ import {
   LandingPricing,
   LandingCheckoutModal,
   LandingPostPayGate,
-  LandingFinalCta,
   LandingFooter,
 } from "../components/landing";
 
@@ -192,7 +191,6 @@ export default function LandingPage({ user = null, focusPricing = false, billing
             planErr={planErr}
             billingFlag={billingFlag}
           />
-          <LandingFinalCta isMobile={isMobile} user={user} goDash={goDash} goSignup={goSignup} />
         </main>
         <LandingFooter isMobile={isMobile} isTab={isTab} user={user} nav={nav} goDash={goDash} goLogin={goLogin} goSignup={goSignup} scrollPricing={scrollPricing} />
       </div>
