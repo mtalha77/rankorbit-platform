@@ -1,6 +1,8 @@
-import { T, FONT_D, SHADOW, SHADOW_LG } from "../../lib/theme";
+import { T, FONT_D, SHADOW_LG } from "../../lib/theme";
+import { O, sectionPad, glassPanel } from "../../lib/landingOcean";
 import { Reveal } from "../Reveal";
 import { BrandMark } from "./BrandMark";
+import { OceanEyebrow, OceanTitle } from "./landingShared";
 
 function SearchBar({ isMobile }) {
   return (
@@ -116,9 +118,9 @@ function GoogleListingCard({ isMobile }) {
               padding: "7px 12px",
               borderRadius: 9,
               background: "#EAF1FB",
-              fontSize: 11.5,
+              fontSize: 12,
               fontWeight: 700,
-              color: T.blue,
+              color: "#1A73E8",
             }}
           >
             {a}
@@ -128,11 +130,11 @@ function GoogleListingCard({ isMobile }) {
 
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {[
-          { type: "phone", t: "(555) 214-8900" },
+          { type: "phone", t: "(602) 555-0142" },
           { type: "clock", t: "Open · Closes 6 PM" },
           { type: "pin", t: "1420 Ridgeway Ave" },
         ].map((row) => (
-          <div key={row.t} style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 12, color: T.sub, fontWeight: 600 }}>
+          <div key={row.t} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, fontWeight: 600, color: T.sub }}>
             <DetailIcon type={row.type} />
             {row.t}
           </div>
@@ -152,7 +154,7 @@ function AiAnswerCard({ isMobile }) {
         boxShadow: "0 8px 28px rgba(23,23,50,.10)",
         padding: isMobile ? 14 : 18,
         width: isMobile ? "100%" : "auto",
-        flex: isMobile ? "none" : 1,
+        flex: isMobile ? "none" : 0.92,
         minWidth: 0,
         position: "relative",
         zIndex: 1,
@@ -260,12 +262,12 @@ export function LandingAiDiscovery({ isMobile }) {
     { name: "ChatGPT", label: "ChatGPT", color: "#10A37F" },
     { name: "Gemini", label: "Gemini", color: T.violet },
   ];
-
   return (
-    <div
+    <section
+      id="ai-discovery"
       style={{
-        background: "#fff",
-        padding: isMobile ? "48px 16px" : "72px 24px",
+        background: "transparent",
+        padding: sectionPad(isMobile),
         width: "100%",
         boxSizing: "border-box",
       }}
@@ -280,7 +282,6 @@ export function LandingAiDiscovery({ isMobile }) {
           alignItems: "center",
         }}
       >
-        {/* Left visual — side by side, no overlap */}
         <Reveal>
           <div style={{ position: "relative", width: "100%" }}>
             <SearchBar isMobile={isMobile} />
@@ -298,38 +299,16 @@ export function LandingAiDiscovery({ isMobile }) {
           </div>
         </Reveal>
 
-        {/* Right copy */}
         <Reveal delay={100}>
           <div>
-            <div
-              style={{
-                fontSize: 12,
-                fontWeight: 800,
-                letterSpacing: "1.2px",
-                color: T.green,
-                marginBottom: 14,
-                textTransform: "uppercase",
-              }}
-            >
-              AI Listings Management
-            </div>
-            <h2
-              style={{
-                fontFamily: FONT_D,
-                fontSize: isMobile ? 28 : 40,
-                fontWeight: 800,
-                letterSpacing: "-1.2px",
-                margin: "0 0 16px",
-                lineHeight: 1.15,
-                color: T.ink,
-              }}
-            >
+            <OceanEyebrow color={O.cyan}>AI Listings Management</OceanEyebrow>
+            <OceanTitle isMobile={isMobile} style={{ fontSize: isMobile ? 28 : 40, textTransform: "none", fontFamily: FONT_D, letterSpacing: "-1.2px" }}>
               Structure listings for Google, Apple Maps, ChatGPT, and Gemini
-            </h2>
+            </OceanTitle>
             <p
               style={{
                 fontSize: isMobile ? 15 : 16.5,
-                color: T.sub,
+                color: O.sub,
                 lineHeight: 1.65,
                 margin: "0 0 28px",
                 maxWidth: 460,
@@ -341,40 +320,51 @@ export function LandingAiDiscovery({ isMobile }) {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(4, 1fr)",
-                gap: isMobile ? 8 : 12,
+                gridTemplateColumns: isMobile ? "repeat(2, 1fr)" : "repeat(4, 1fr)",
+                gap: isMobile ? 10 : 12,
               }}
             >
-              {platforms.map((p) => (
+              {platforms.map((p, i) => (
                 <div
                   key={p.label}
+                  id={`ai-icon-card-${i}`}
                   style={{
-                    background: "#fff",
-                    border: `1px solid ${T.line}`,
+                    ...glassPanel,
                     borderRadius: 14,
-                    padding: isMobile ? "12px 6px" : "14px 10px",
-                    boxShadow: SHADOW,
-                    textAlign: "center",
+                    padding: isMobile ? "14px 6px 12px" : "16px 8px 14px",
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
-                    gap: 8,
+                    justifyContent: "center",
+                    textAlign: "center",
+                    overflow: "hidden",
+                    boxSizing: "border-box",
                   }}
                 >
                   <div
+                    id={`ai-icon-slot-${i}`}
+                    aria-hidden="true"
                     style={{
-                      width: isMobile ? 36 : 40,
-                      height: isMobile ? 36 : 40,
-                      borderRadius: 12,
-                      background: T.surface2,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
+                      width: isMobile ? 28 : 32,
+                      height: isMobile ? 28 : 32,
+                      marginLeft: "auto",
+                      marginRight: "auto",
+                      marginBottom: 8,
+                      flexShrink: 0,
+                      pointerEvents: "none",
+                    }}
+                  />
+                  <div
+                    style={{
+                      fontSize: isMobile ? 10 : 11.5,
+                      fontWeight: 700,
+                      color: O.ink,
+                      lineHeight: 1.25,
+                      textAlign: "center",
+                      width: "100%",
+                      margin: 0,
                     }}
                   >
-                    <BrandMark name={p.name} size={isMobile ? 18 : 20} color={p.color} />
-                  </div>
-                  <div style={{ fontSize: isMobile ? 10 : 11.5, fontWeight: 700, color: T.ink, lineHeight: 1.2 }}>
                     {p.label}
                   </div>
                 </div>
@@ -383,6 +373,6 @@ export function LandingAiDiscovery({ isMobile }) {
           </div>
         </Reveal>
       </div>
-    </div>
+    </section>
   );
 }

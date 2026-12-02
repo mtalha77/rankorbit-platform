@@ -1,6 +1,8 @@
 import { T, FONT_D } from "../../lib/theme";
+import { O, glassPanel, sectionPad } from "../../lib/landingOcean";
 import { Reveal } from "../Reveal";
 import { BrandMark } from "./BrandMark";
+import { OceanEyebrow, OceanTitle } from "./landingShared";
 
 function BrandChip({ name, color, size = 36, iconSize = 16, style }) {
   return (
@@ -28,11 +30,9 @@ function FeatureCard({ num, label, badge, badgeBg, badgeColor, iconBg, icon, tit
     <div
       className="lift"
       style={{
-        background: "#fff",
-        border: `1px solid ${T.line}`,
+        ...glassPanel,
         borderRadius: 20,
         padding: isMobile ? "16px 14px" : "18px 16px",
-        boxShadow: "0 2px 12px rgba(23,23,50,.05)",
         display: "flex",
         alignItems: "flex-start",
         gap: 14,
@@ -56,7 +56,7 @@ function FeatureCard({ num, label, badge, badgeBg, badgeColor, iconBg, icon, tit
       </div>
       <div style={{ flex: 1, minWidth: 0, paddingTop: 2 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 4 }}>
-          <div style={{ fontSize: 10.5, fontWeight: 800, color: T.faint, letterSpacing: ".5px" }}>
+          <div style={{ fontSize: 10.5, fontWeight: 800, color: O.faint, letterSpacing: ".5px" }}>
             {num} - {label}
           </div>
           <div
@@ -75,10 +75,10 @@ function FeatureCard({ num, label, badge, badgeBg, badgeColor, iconBg, icon, tit
             {badge}
           </div>
         </div>
-        <div style={{ fontFamily: FONT_D, fontSize: isMobile ? 16 : 17, fontWeight: 800, color: T.ink, marginBottom: 4, letterSpacing: "-.3px" }}>
+        <div style={{ fontFamily: FONT_D, fontSize: isMobile ? 16 : 17, fontWeight: 800, color: O.ink, marginBottom: 4, letterSpacing: "-.3px" }}>
           {title}
         </div>
-        <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.5, margin: 0 }}>{body}</p>
+        <p style={{ fontSize: 13, color: O.sub, lineHeight: 1.5, margin: 0 }}>{body}</p>
       </div>
     </div>
   );
@@ -283,15 +283,13 @@ export function LandingBento({ isMobile }) {
   ];
 
   return (
-    <div style={{ maxWidth: 1400, margin: "0 auto", padding: isMobile ? "40px 16px" : "64px 24px", width: "100%", boxSizing: "border-box" }}>
+    <section style={{ maxWidth: 1400, margin: "0 auto", padding: sectionPad(isMobile), width: "100%", boxSizing: "border-box" }}>
       <Reveal>
         <div
           style={{
-            background: "#fff",
-            border: `1px solid ${T.line}`,
+            ...glassPanel,
             borderRadius: isMobile ? 24 : 28,
             padding: isMobile ? "28px 18px" : "36px 36px 32px",
-            boxShadow: "0 8px 32px rgba(23,23,50,.06)",
           }}
         >
           <div
@@ -304,40 +302,15 @@ export function LandingBento({ isMobile }) {
           >
             {/* Left copy */}
             <div>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  padding: "6px 12px",
-                  borderRadius: 20,
-                  background: T.violetSoft,
-                  color: T.violet,
-                  fontSize: 12,
-                  fontWeight: 800,
-                  letterSpacing: ".2px",
-                  marginBottom: 16,
-                }}
-              >
-                Why it matters
-              </div>
-              <h2
-                style={{
-                  fontFamily: FONT_D,
-                  fontSize: isMobile ? 28 : 34,
-                  fontWeight: 800,
-                  letterSpacing: "-1.1px",
-                  margin: "0 0 12px",
-                  lineHeight: 1.15,
-                  color: T.ink,
-                }}
-              >
+              <OceanEyebrow color={O.violet}>Why it matters</OceanEyebrow>
+              <OceanTitle isMobile={isMobile} style={{ fontSize: isMobile ? 28 : 34, textTransform: "none", fontFamily: FONT_D, letterSpacing: "-1.1px" }}>
                 Bad business data costs{" "}
-                <span style={{ color: T.brand }}>real customers.</span>
-              </h2>
+                <span style={{ color: O.cyan }}>real customers.</span>
+              </OceanTitle>
               <p
                 style={{
                   fontSize: isMobile ? 14.5 : 15.5,
-                  color: T.sub,
+                  color: O.sub,
                   lineHeight: 1.6,
                   margin: "0 0 22px",
                   maxWidth: 340,
@@ -370,7 +343,7 @@ export function LandingBento({ isMobile }) {
                     />
                   ))}
                 </div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: T.sub }}>Trusted by 1,000+ businesses</div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: O.sub }}>Trusted by 1,000+ businesses</div>
               </div>
             </div>
 
@@ -434,6 +407,6 @@ export function LandingBento({ isMobile }) {
           </div>
         </div>
       </Reveal>
-    </div>
+    </section>
   );
 }

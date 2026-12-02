@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { T, FONT_D, SHADOW } from "../../lib/theme";
+import { FONT_D } from "../../lib/theme";
+import { O, glassPanel, sectionPad } from "../../lib/landingOcean";
 import { Reveal } from "../Reveal";
+import { OceanEyebrow, OceanTitle } from "./landingShared";
 
 const GOLD = "#F4B400";
 const GAP = 16;
@@ -35,7 +37,7 @@ const SIDE_REVIEWS = [
     letter: "S",
     badge: "TIME SAVED",
     badgeTone: "green",
-    accent: T.green,
+    accent: O.cyan,
   },
   {
     quote: "They caught a harmful hours change before it cost us again.",
@@ -44,7 +46,7 @@ const SIDE_REVIEWS = [
     letter: "J",
     badge: "EDIT PROTECTED",
     badgeTone: "violet",
-    accent: T.brand,
+    accent: O.brand,
   },
   {
     quote: "Our Google listing had the wrong address for years. NAP Orbit corrected it across every directory.",
@@ -53,7 +55,7 @@ const SIDE_REVIEWS = [
     letter: "E",
     badge: "NAP FIXED",
     badgeTone: "green",
-    accent: T.green,
+    accent: O.cyan,
   },
   {
     quote: "I used to spend Sundays updating listings. Now I open the app once a week and it’s already done.",
@@ -62,7 +64,7 @@ const SIDE_REVIEWS = [
     letter: "C",
     badge: "TIME SAVED",
     badgeTone: "green",
-    accent: T.green,
+    accent: O.cyan,
   },
   {
     quote: "Someone changed our hours overnight. NAP Orbit flagged it and reverted it before we lost bookings.",
@@ -71,7 +73,7 @@ const SIDE_REVIEWS = [
     letter: "R",
     badge: "EDIT PROTECTED",
     badgeTone: "violet",
-    accent: T.brand,
+    accent: O.brand,
   },
   {
     quote: "ChatGPT started recommending us after our listings stayed consistent.",
@@ -80,7 +82,7 @@ const SIDE_REVIEWS = [
     letter: "M",
     badge: "AI DISCOVERY",
     badgeTone: "brand",
-    accent: T.violet,
+    accent: O.violet,
   },
   {
     quote: "We manage three locations. One login, one NAP source of truth—no more mismatched phones.",
@@ -89,7 +91,7 @@ const SIDE_REVIEWS = [
     letter: "L",
     badge: "MULTI-LOCATION",
     badgeTone: "brand",
-    accent: T.brand,
+    accent: O.brand,
   },
   {
     quote: "Apple Maps finally matched Google. Customers stopped arguing about which address was right.",
@@ -98,14 +100,14 @@ const SIDE_REVIEWS = [
     letter: "B",
     badge: "SYNCED",
     badgeTone: "green",
-    accent: T.green,
+    accent: O.cyan,
   },
 ];
 
 function badgeColors(tone) {
-  if (tone === "violet") return { bg: T.violetSoft, color: T.violet };
-  if (tone === "brand") return { bg: T.brandSoft, color: T.brand };
-  return { bg: T.greenSoft, color: T.green };
+  if (tone === "violet") return { bg: O.violetSoft, color: O.violet };
+  if (tone === "brand") return { bg: O.brandSoft, color: O.brand };
+  return { bg: O.cyanSoft, color: O.cyan };
 }
 
 function SideCard({ r, isMobile }) {
@@ -114,12 +116,10 @@ function SideCard({ r, isMobile }) {
     <div
       className="lift"
       style={{
-        background: "#fff",
-        border: `1px solid ${T.line}`,
+        ...glassPanel,
         borderLeft: `4px solid ${r.accent}`,
         borderRadius: 20,
         padding: isMobile ? 20 : 24,
-        boxShadow: SHADOW,
         height: "100%",
         minHeight: isMobile ? 188 : 210,
         boxSizing: "border-box",
@@ -131,12 +131,12 @@ function SideCard({ r, isMobile }) {
         <GoldStars size={14} />
         <span style={{ padding: "4px 10px", borderRadius: 20, background: b.bg, color: b.color, fontSize: 10.5, fontWeight: 800, letterSpacing: ".3px", whiteSpace: "nowrap" }}>{r.badge}</span>
       </div>
-      <p style={{ fontSize: 15.5, fontWeight: 600, color: T.ink, lineHeight: 1.55, margin: "0 0 16px", flex: 1 }}>“{r.quote}”</p>
+      <p style={{ fontSize: 15.5, fontWeight: 600, color: O.ink, lineHeight: 1.55, margin: "0 0 16px", flex: 1 }}>“{r.quote}”</p>
       <div style={{ display: "flex", alignItems: "center", gap: 11 }}>
-        <div style={{ width: 38, height: 38, borderRadius: "50%", background: `linear-gradient(135deg,${T.brand},${T.violet})`, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_D, fontWeight: 800, fontSize: 15 }}>{r.letter}</div>
+        <div style={{ width: 38, height: 38, borderRadius: "50%", background: `linear-gradient(135deg,${O.cyan},${O.violet})`, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_D, fontWeight: 800, fontSize: 15 }}>{r.letter}</div>
         <div>
-          <div style={{ fontSize: 14, fontWeight: 800 }}>{r.name}</div>
-          <div style={{ fontSize: 12, color: T.faint }}>{r.meta}</div>
+          <div style={{ fontSize: 14, fontWeight: 800, color: O.ink }}>{r.name}</div>
+          <div style={{ fontSize: 12, color: O.faint }}>{r.meta}</div>
         </div>
       </div>
     </div>
@@ -212,30 +212,29 @@ function SideReviewStack({ isMobile }) {
 
 export function LandingStories({ isMobile }) {
   return (
-    <div style={{ background: `linear-gradient(180deg,#F7F5FC 0%,#EEF0F8 100%)`, padding: isMobile ? "48px 16px" : "72px 24px" }}>
+    <section style={{ background: "transparent", padding: sectionPad(isMobile) }}>
       <div style={{ maxWidth: 1400, margin: "0 auto", width: "100%", boxSizing: "border-box" }}>
         <div style={{ marginBottom: isMobile ? 28 : 36 }}>
           <div>
             <Reveal>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 14px", background: "#fff", border: `1px solid ${T.line}`, borderRadius: 30, fontSize: 11.5, fontWeight: 800, color: T.green, letterSpacing: ".5px", marginBottom: 16, boxShadow: SHADOW }}>
-                <span style={{ width: 7, height: 7, borderRadius: "50%", background: T.green }} />
-                CUSTOMER STORIES
-              </div>
+              <OceanEyebrow color={O.cyan}>CUSTOMER STORIES</OceanEyebrow>
             </Reveal>
             <Reveal delay={60}>
-              <h2 style={{ fontFamily: FONT_D, fontSize: isMobile ? 28 : 42, fontWeight: 800, letterSpacing: "-1.3px", margin: 0, lineHeight: 1.12, color: T.ink }}>
-                Less listing stress.<br />More calls that <span style={{ color: T.brand }}>connect.</span>
-              </h2>
+              <OceanTitle isMobile={isMobile}>
+                Less listing stress.
+                <br />
+                More calls that <span style={{ color: O.cyan }}>connect.</span>
+              </OceanTitle>
             </Reveal>
           </div>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.35fr 1fr", gap: 16, alignItems: "stretch" }}>
-          {/* Featured — stays */}
           <Reveal delay={120}>
             <div
               style={{
-                background: `linear-gradient(145deg,#171732 0%,#1E1B4B 55%,#2A2460 100%)`,
+                ...glassPanel,
+                background: "linear-gradient(145deg,rgba(4,20,32,.85) 0%,rgba(8,28,48,.9) 55%,rgba(20,40,70,.88) 100%)",
                 borderRadius: 24,
                 padding: isMobile ? "28px 22px" : "34px 32px",
                 minHeight: isMobile ? 280 : 340,
@@ -256,26 +255,25 @@ export function LandingStories({ isMobile }) {
               </p>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginTop: 28, flexWrap: "wrap" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                  <div style={{ width: 44, height: 44, borderRadius: "50%", background: T.brand, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_D, fontWeight: 800, fontSize: 18 }}>{FEATURED.letter}</div>
+                  <div style={{ width: 44, height: 44, borderRadius: "50%", background: O.cyan, color: "#031018", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_D, fontWeight: 800, fontSize: 18 }}>{FEATURED.letter}</div>
                   <div>
                     <div style={{ fontSize: 15, fontWeight: 800, color: "#fff" }}>{FEATURED.name}</div>
                     <div style={{ fontSize: 12.5, color: "rgba(255,255,255,.6)" }}>{FEATURED.meta}</div>
                   </div>
                 </div>
-                <div style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "6px 12px", borderRadius: 20, background: "rgba(15,164,122,.18)", border: "1px solid rgba(15,164,122,.3)", fontSize: 11, fontWeight: 800, color: T.green, letterSpacing: ".3px" }}>
-                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: T.green }} />
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "6px 12px", borderRadius: 20, background: O.cyanSoft, border: `1px solid ${O.cyan}55`, fontSize: 11, fontWeight: 800, color: O.cyan, letterSpacing: ".3px" }}>
+                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: O.cyan }} />
                   {FEATURED.badge}
                 </div>
               </div>
             </div>
           </Reveal>
 
-          {/* Right stack — smooth vertical carousel */}
           <Reveal delay={180}>
             <SideReviewStack isMobile={isMobile} />
           </Reveal>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

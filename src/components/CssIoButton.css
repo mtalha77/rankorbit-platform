@@ -1,18 +1,18 @@
-/* Get found now — brand colors + Uiverse expand icon */
+/* Landing primary CTA — light grayish */
 .cssbuttons-io-button {
-  background: linear-gradient(135deg, #5B5BD6, #4646C4);
-  color: white;
+  background: linear-gradient(135deg, #E8ECF1, #D5DBE3);
+  color: #171732;
   font-family: inherit;
   padding: 0.35em;
   padding-left: 1.2em;
   font-size: 17px;
   font-weight: 700;
   border-radius: 0.9em;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   letter-spacing: 0.05em;
   display: flex;
   align-items: center;
-  box-shadow: inset 0 0 1.6em -0.6em #4646C4, 0 4px 14px rgba(91, 91, 214, 0.28);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
   overflow: hidden;
   position: relative;
   height: 2.8em;
@@ -21,7 +21,7 @@
 }
 
 .cssbuttons-io-button .icon {
-  background: white;
+  background: #fff;
   margin-left: 1em;
   position: absolute;
   display: flex;
@@ -30,7 +30,7 @@
   height: 2.2em;
   width: 2.2em;
   border-radius: 0.7em;
-  box-shadow: 0.1em 0.1em 0.6em 0.2em rgba(91, 91, 214, 0.45);
+  box-shadow: 0.1em 0.1em 0.5em 0.1em rgba(23, 23, 50, 0.12);
   right: 0.3em;
   transition: all 0.3s;
 }
@@ -43,7 +43,7 @@
   width: 1.1em;
   height: 1.1em;
   transition: transform 0.3s;
-  color: #5B5BD6;
+  color: #5F6480;
 }
 
 .cssbuttons-io-button:hover .icon svg {
@@ -54,19 +54,18 @@
   transform: scale(0.95);
 }
 
-/* White button for dark/purple CTA bands */
+/* Light button for dark CTA bands */
 .cssbuttons-io-button--light {
-  background: #fff;
+  background: linear-gradient(135deg, #F2F4F7, #E4E8EE);
   color: #171732;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
 }
 
 .cssbuttons-io-button--light .icon {
-  background: linear-gradient(135deg, #5B5BD6, #4646C4);
-  box-shadow: 0.1em 0.1em 0.6em 0.2em rgba(91, 91, 214, 0.35);
-  color: #fff;
+  background: #fff;
+  box-shadow: 0.1em 0.1em 0.5em 0.1em rgba(23, 23, 50, 0.12);
 }
 
 .cssbuttons-io-button--light .icon svg {
-  color: #fff;
+  color: #5F6480;
 }
