@@ -6,7 +6,7 @@ import { DashboardPreview } from "./DashboardPreview";
 
 export function LandingDashboardTour({ isMobile }) {
   return (
-    <section style={{ background: "transparent", padding: sectionPad(isMobile) }}>
+    <section id="dashboard-tour" style={{ background: "transparent", padding: sectionPad(isMobile) }}>
       <div style={{ maxWidth: 1400, margin: "0 auto", width: "100%", boxSizing: "border-box", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "0.95fr 1.15fr", gap: isMobile ? 32 : 48, alignItems: "center" }}>
         <div>
           <Reveal>

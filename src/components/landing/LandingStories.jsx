@@ -212,7 +212,7 @@ function SideReviewStack({ isMobile }) {
 
 export function LandingStories({ isMobile }) {
   return (
-    <section style={{ background: "transparent", padding: sectionPad(isMobile) }}>
+    <section id="stories" style={{ background: "transparent", padding: sectionPad(isMobile) }}>
       <div style={{ maxWidth: 1400, margin: "0 auto", width: "100%", boxSizing: "border-box" }}>
         <div style={{ marginBottom: isMobile ? 28 : 36 }}>
           <div>

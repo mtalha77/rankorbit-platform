@@ -67,6 +67,7 @@ export default function LandingPage({ user = null, focusPricing = false, billing
   useEffect(() => {
     if (isStaff) nav("/admin", { replace: true });
   }, [isStaff, nav]);
+
   useEffect(() => {
     if (isStaff) return;
     if (focusPricing || billingFlag === "cancel" || billingFlag === "success") {
