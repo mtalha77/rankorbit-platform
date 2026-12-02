@@ -1184,7 +1184,7 @@ export function OceanScene({ reducedMotion = false, isMobile = false }) {
           start: isMobile ? "8% top" : "10% top",
           endTrigger: numbers,
           end: isMobile ? "top 78%" : "top 68%",
-          scrub: isMobile ? 0.45 : 0.35,
+          scrub: isMobile ? 0.5 : 0.4,
           onUpdate: (self) => {
             dockRef.current = self.progress;
             if (vignetteRef.current) {
@@ -1201,7 +1201,7 @@ export function OceanScene({ reducedMotion = false, isMobile = false }) {
           start: isMobile ? "bottom 85%" : "center 55%",
           endTrigger: ai,
           end: isMobile ? "center 58%" : "center 52%",
-          scrub: isMobile ? 0.5 : 0.4,
+          scrub: isMobile ? 0.55 : 0.45,
           onUpdate: (self) => {
             aiRef.current = self.progress;
           },
@@ -1215,7 +1215,7 @@ export function OceanScene({ reducedMotion = false, isMobile = false }) {
           start: isMobile ? "center 42%" : "center 38%",
           endTrigger: bento,
           end: isMobile ? "center 62%" : "center 55%",
-          scrub: isMobile ? 0.55 : 0.45,
+          scrub: isMobile ? 0.6 : 0.5,
           onUpdate: (self) => {
             orbitRef.current = self.progress;
           },
@@ -1228,7 +1228,7 @@ export function OceanScene({ reducedMotion = false, isMobile = false }) {
           trigger: bento,
           start: isMobile ? "bottom 70%" : "bottom 60%",
           end: isMobile ? "bottom top" : "bottom top",
-          scrub: isMobile ? 0.5 : 0.4,
+          scrub: isMobile ? 0.55 : 0.45,
           onUpdate: (self) => {
             driftRef.current = self.progress;
           },
@@ -1241,7 +1241,7 @@ export function OceanScene({ reducedMotion = false, isMobile = false }) {
           trigger: footer,
           start: isMobile ? "top 92%" : "top 88%",
           end: isMobile ? "top 50%" : "top 45%",
-          scrub: isMobile ? 0.45 : 0.35,
+          scrub: isMobile ? 0.5 : 0.4,
           onUpdate: (self) => {
             ctaRef.current = self.progress;
           },
