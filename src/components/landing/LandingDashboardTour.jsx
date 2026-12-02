@@ -1,7 +1,7 @@
 import { FONT_D } from "../../lib/theme";
 import { O, glassPanel, sectionPad } from "../../lib/landingOcean";
 import { Reveal } from "../Reveal";
-import { Ico, OceanEyebrow, OceanTitle } from "./landingShared";
+import { ClipUp, Ico, OceanEyebrow, OceanTitle } from "./landingShared";
 import { DashboardPreview } from "./DashboardPreview";
 
 export function LandingDashboardTour({ isMobile }) {
@@ -30,7 +30,7 @@ export function LandingDashboardTour({ isMobile }) {
               { t: "One visibility score", b: "Understand your online health instantly.", icon: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>, bg: O.cyanSoft, c: O.cyan },
               { t: "Only relevant actions", b: "We flag the rare task that genuinely needs you.", icon: <><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M12 8v8M8 12h8" /></>, bg: O.violetSoft, c: O.violet },
             ].map((f, i) => (
-              <Reveal key={f.t} delay={140 + i * 70}>
+              <ClipUp key={f.t} delay={140 + i * 90}>
                 <div className="lift" style={{ display: "flex", gap: 14, alignItems: "center", ...glassPanel, borderRadius: 16, padding: "14px 16px" }}>
                   <div style={{ width: 42, height: 42, borderRadius: 12, background: f.bg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                     <Ico d={f.icon} c={f.c} s={20} />
@@ -40,7 +40,7 @@ export function LandingDashboardTour({ isMobile }) {
                     <div style={{ fontSize: 13.5, color: O.sub, lineHeight: 1.45 }}>{f.b}</div>
                   </div>
                 </div>
-              </Reveal>
+              </ClipUp>
             ))}
           </div>
           <Reveal delay={360}>
@@ -48,9 +48,9 @@ export function LandingDashboardTour({ isMobile }) {
           </Reveal>
         </div>
 
-        <Reveal delay={160}>
+        <ClipUp delay={180}>
           <DashboardPreview isMobile={isMobile} chartId="tourDashChartFill" />
-        </Reveal>
+        </ClipUp>
       </div>
     </section>
   );

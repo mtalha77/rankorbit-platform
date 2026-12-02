@@ -3,6 +3,38 @@ import { FONT_D } from "../../lib/theme";
 import { O, FONT_O, glassPanel } from "../../lib/landingOcean";
 import { useCounter } from "../../hooks";
 
+/** Cards clip up from the bottom and move forward on scroll */
+export function ClipUp({ children, delay = 0, style }) {
+  const [el, setEl] = useState(null);
+  useEffect(() => {
+    if (!el) return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (reduced) {
+      el.classList.add("in");
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [el]);
+
+  return (
+    <div ref={setEl} className="clip-up" style={{ animationDelay: `${delay}ms`, ...style }}>
+      {children}
+    </div>
+  );
+}
+
 export function Ico({ d, c, s = 24 }) {
   return (
     <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{d}</svg>

@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react"
 import { BrowserRouter, Routes, Route, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { Toaster, toast } from "sonner";
 import { T, FONT_B } from "./lib/theme";
+import { O, FONT_O, FONT_OT } from "./lib/landingOcean";
 import { STAFF_ROLES } from "./lib/helpers";
 import { supa } from "./lib/supabase";
 import { api } from "./lib/api";
@@ -17,9 +18,64 @@ const ConfirmNotifyEmail = lazy(() => import("./pages/ConfirmNotifyEmail"));
 const ClientDashboard = lazy(() => import("./pages/ClientDashboard"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 
-const Loading=({label="Loading platform…"})=>(
-  <div style={{height:"100vh",background:T.bg,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:16,fontFamily:FONT_B}}>
-    <Orbit size={90} speed={6}/><div style={{fontSize:13,color:T.sub,fontWeight:600}}>{label}</div>
+/** Full-page boot / Suspense loader — Abyssal ocean theme (visual only). */
+const Loading = ({ label = "Loading platform…" }) => (
+  <div
+    style={{
+      height: "100vh",
+      background: O.bg,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      flexDirection: "column",
+      gap: 18,
+      fontFamily: FONT_OT,
+      color: O.ink,
+      position: "relative",
+      overflow: "hidden",
+    }}
+  >
+    <div
+      aria-hidden="true"
+      style={{
+        position: "absolute",
+        inset: 0,
+        pointerEvents: "none",
+        background: `
+          radial-gradient(ellipse 90% 55% at 70% -10%, rgba(175,205,235,.2), transparent 55%),
+          radial-gradient(ellipse 50% 40% at 20% 85%, rgba(45,212,191,.1), transparent 50%),
+          linear-gradient(180deg, rgba(10,24,40,.2) 0%, transparent 40%, rgba(2,7,15,.55) 100%)
+        `,
+      }}
+    />
+    <div
+      aria-hidden="true"
+      style={{
+        position: "absolute",
+        inset: 0,
+        pointerEvents: "none",
+        opacity: 0.3,
+        backgroundImage: "radial-gradient(rgba(220,235,250,.5) 0.55px, transparent 0.65px)",
+        backgroundSize: "18px 18px",
+        maskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%)",
+        WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%)",
+      }}
+    />
+    <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+      <Orbit size={90} speed={6} />
+      <div
+        style={{
+          fontFamily: FONT_O,
+          fontSize: 22,
+          fontWeight: 700,
+          letterSpacing: "-0.02em",
+          textTransform: "uppercase",
+        }}
+      >
+        NAP <span style={{ color: O.cyan }}>Orbit</span>
+      </div>
+      <div style={{ fontSize: 13.5, color: O.sub, fontWeight: 300, letterSpacing: "0.01em" }}>{label}</div>
+    </div>
   </div>
 );
 

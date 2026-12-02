@@ -77,9 +77,9 @@ export function LandingHero({ isMobile, isTab, user, goDash, goSignup }) {
                 fontSize: isMobile ? "clamp(18px, 4.6vw, 22px)" : "clamp(22px, 1.85vw, 30px)",
                 fontWeight: 300,
                 color: "rgba(255,255,255,.92)",
-                lineHeight: 1.22,
-                letterSpacing: "0.01em",
-                maxWidth: isMobile ? "100%" : 700,
+                lineHeight: 1.12,
+                letterSpacing: "-0.015em",
+                maxWidth: isMobile ? "100%" : 860,
                 margin: "0 0 36px",
               }}
             >

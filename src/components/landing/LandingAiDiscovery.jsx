@@ -2,7 +2,7 @@ import { T, FONT_D, SHADOW_LG } from "../../lib/theme";
 import { O, sectionPad, glassPanel } from "../../lib/landingOcean";
 import { Reveal } from "../Reveal";
 import { BrandMark } from "./BrandMark";
-import { OceanEyebrow, OceanTitle } from "./landingShared";
+import { ClipUp, OceanEyebrow, OceanTitle } from "./landingShared";
 
 function SearchBar({ isMobile }) {
   return (
@@ -52,7 +52,7 @@ function GoogleListingCard({ isMobile }) {
         border: `1px solid ${T.line}`,
         boxShadow: "0 8px 28px rgba(23,23,50,.10)",
         padding: isMobile ? 14 : 18,
-        width: isMobile ? "100%" : "auto",
+        width: "100%",
         flex: isMobile ? "none" : 1,
         minWidth: 0,
         position: "relative",
@@ -153,7 +153,7 @@ function AiAnswerCard({ isMobile }) {
         border: `1px solid ${T.line}`,
         boxShadow: "0 8px 28px rgba(23,23,50,.10)",
         padding: isMobile ? 14 : 18,
-        width: isMobile ? "100%" : "auto",
+        width: "100%",
         flex: isMobile ? "none" : 0.92,
         minWidth: 0,
         position: "relative",
@@ -282,22 +282,26 @@ export function LandingAiDiscovery({ isMobile }) {
           alignItems: "center",
         }}
       >
-        <Reveal>
-          <div style={{ position: "relative", width: "100%" }}>
+        <div style={{ position: "relative", width: "100%" }}>
+          <Reveal>
             <SearchBar isMobile={isMobile} />
-            <div
-              style={{
-                display: "flex",
-                flexDirection: isMobile ? "column" : "row",
-                alignItems: "stretch",
-                gap: isMobile ? 14 : 16,
-              }}
-            >
+          </Reveal>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: isMobile ? "column" : "row",
+              alignItems: "stretch",
+              gap: isMobile ? 14 : 16,
+            }}
+          >
+            <ClipUp delay={80} style={{ flex: isMobile ? "none" : 1, minWidth: 0, width: isMobile ? "100%" : "auto", display: "flex" }}>
               <GoogleListingCard isMobile={isMobile} />
+            </ClipUp>
+            <ClipUp delay={180} style={{ flex: isMobile ? "none" : 1, minWidth: 0, width: isMobile ? "100%" : "auto", display: "flex" }}>
               <AiAnswerCard isMobile={isMobile} />
-            </div>
+            </ClipUp>
           </div>
-        </Reveal>
+        </div>
 
         <Reveal delay={100}>
           <div>
@@ -325,49 +329,50 @@ export function LandingAiDiscovery({ isMobile }) {
               }}
             >
               {platforms.map((p, i) => (
-                <div
-                  key={p.label}
-                  id={`ai-icon-card-${i}`}
-                  style={{
-                    ...glassPanel,
-                    borderRadius: 14,
-                    padding: isMobile ? "14px 6px 12px" : "16px 8px 14px",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    textAlign: "center",
-                    overflow: "hidden",
-                    boxSizing: "border-box",
-                  }}
-                >
+                <ClipUp key={p.label} delay={120 + i * 90}>
                   <div
-                    id={`ai-icon-slot-${i}`}
-                    aria-hidden="true"
+                    id={`ai-icon-card-${i}`}
                     style={{
-                      width: isMobile ? 28 : 32,
-                      height: isMobile ? 28 : 32,
-                      marginLeft: "auto",
-                      marginRight: "auto",
-                      marginBottom: 8,
-                      flexShrink: 0,
-                      pointerEvents: "none",
-                    }}
-                  />
-                  <div
-                    style={{
-                      fontSize: isMobile ? 10 : 11.5,
-                      fontWeight: 700,
-                      color: O.ink,
-                      lineHeight: 1.25,
+                      ...glassPanel,
+                      borderRadius: 14,
+                      padding: isMobile ? "14px 6px 12px" : "16px 8px 14px",
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      justifyContent: "center",
                       textAlign: "center",
-                      width: "100%",
-                      margin: 0,
+                      overflow: "hidden",
+                      boxSizing: "border-box",
                     }}
                   >
-                    {p.label}
+                    <div
+                      id={`ai-icon-slot-${i}`}
+                      aria-hidden="true"
+                      style={{
+                        width: isMobile ? 28 : 32,
+                        height: isMobile ? 28 : 32,
+                        marginLeft: "auto",
+                        marginRight: "auto",
+                        marginBottom: 8,
+                        flexShrink: 0,
+                        pointerEvents: "none",
+                      }}
+                    />
+                    <div
+                      style={{
+                        fontSize: isMobile ? 10 : 11.5,
+                        fontWeight: 700,
+                        color: O.ink,
+                        lineHeight: 1.25,
+                        textAlign: "center",
+                        width: "100%",
+                        margin: 0,
+                      }}
+                    >
+                      {p.label}
+                    </div>
                   </div>
-                </div>
+                </ClipUp>
               ))}
             </div>
           </div>

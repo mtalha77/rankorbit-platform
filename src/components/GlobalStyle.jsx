@@ -15,11 +15,17 @@ export function GlobalStyle(){
     @keyframes growBar{from{width:0}}
     @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(15,164,122,.35)}50%{box-shadow:0 0 0 6px rgba(15,164,122,0)}}
     @keyframes revealUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+    @keyframes cardComeForward{
+      from{opacity:.12;transform:perspective(1000px) translateZ(-160px) translateY(32px) scale(.88)}
+      to{opacity:1;transform:perspective(1000px) translateZ(0) translateY(0) scale(1)}
+    }
     @keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
     .marqueeTrack{display:flex;width:max-content;animation:marquee 40s linear infinite;will-change:transform}
     .marqueeTrack>*{flex-shrink:0}
     .reveal{opacity:0}
     .reveal.in{animation:revealUp .7s cubic-bezier(.22,.8,.36,1) both}
+    .clip-up{opacity:0;will-change:transform,opacity}
+    .clip-up.in{animation:cardComeForward .8s cubic-bezier(.22,.8,.36,1) both}
     .lift{transition:transform .3s cubic-bezier(.22,.8,.36,1),box-shadow .3s}
     .lift:hover{transform:translateY(-6px)}
     .fadeUp{animation:fadeUp .45s cubic-bezier(.22,.8,.36,1) both}

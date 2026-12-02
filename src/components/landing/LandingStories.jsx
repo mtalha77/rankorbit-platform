@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FONT_D } from "../../lib/theme";
 import { O, glassPanel, sectionPad } from "../../lib/landingOcean";
 import { Reveal } from "../Reveal";
-import { OceanEyebrow, OceanTitle } from "./landingShared";
+import { ClipUp, OceanEyebrow, OceanTitle } from "./landingShared";
 
 const GOLD = "#F4B400";
 const GAP = 16;
@@ -230,7 +230,7 @@ export function LandingStories({ isMobile }) {
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.35fr 1fr", gap: 16, alignItems: "stretch" }}>
-          <Reveal delay={120}>
+          <ClipUp delay={120} style={{ height: "100%" }}>
             <div
               style={{
                 ...glassPanel,
@@ -267,11 +267,11 @@ export function LandingStories({ isMobile }) {
                 </div>
               </div>
             </div>
-          </Reveal>
+          </ClipUp>
 
-          <Reveal delay={180}>
+          <ClipUp delay={220} style={{ height: "100%" }}>
             <SideReviewStack isMobile={isMobile} />
-          </Reveal>
+          </ClipUp>
         </div>
       </div>
     </section>

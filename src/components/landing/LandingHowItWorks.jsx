@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { FONT_D } from "../../lib/theme";
 import { O, glassPanel, sectionPad } from "../../lib/landingOcean";
 import { Reveal } from "../Reveal";
-import { OceanEyebrow, OceanTitle } from "./landingShared";
+import { ClipUp, OceanEyebrow, OceanTitle } from "./landingShared";
 
 export function LandingHowItWorks({ isMobile }) {
   return (
@@ -22,7 +22,7 @@ export function LandingHowItWorks({ isMobile }) {
           </p>
         </Reveal>
 
-        <Reveal delay={140}>
+        <ClipUp delay={120}>
           <div
             style={{
               ...glassPanel,
@@ -65,17 +65,19 @@ export function LandingHowItWorks({ isMobile }) {
                 },
               ].map((s, i, arr) => (
                 <Fragment key={s.step}>
-                  <div style={{ textAlign: isMobile ? "left" : "center", position: "relative" }}>
-                    <div style={{ display: "flex", justifyContent: isMobile ? "flex-start" : "center", marginBottom: 14 }}>
-                      <span style={{ padding: "5px 11px", borderRadius: 20, background: s.badgeBg, color: s.badgeC, fontSize: 10.5, fontWeight: 800, letterSpacing: ".4px" }}>{s.badge}</span>
+                  <ClipUp delay={160 + i * 120}>
+                    <div style={{ textAlign: isMobile ? "left" : "center", position: "relative" }}>
+                      <div style={{ display: "flex", justifyContent: isMobile ? "flex-start" : "center", marginBottom: 14 }}>
+                        <span style={{ padding: "5px 11px", borderRadius: 20, background: s.badgeBg, color: s.badgeC, fontSize: 10.5, fontWeight: 800, letterSpacing: ".4px" }}>{s.badge}</span>
+                      </div>
+                      <div style={{ width: 56, height: 56, borderRadius: "50%", background: s.iconBg, display: "flex", alignItems: "center", justifyContent: "center", margin: isMobile ? "0 0 14px" : "0 auto 14px", color: s.iconC, border: `1px solid ${O.lineSoft}` }}>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{s.icon}</svg>
+                      </div>
+                      <div style={{ fontSize: 12, fontWeight: 800, color: s.stepC, letterSpacing: ".4px", marginBottom: 8 }}>{s.step}</div>
+                      <h3 style={{ fontFamily: FONT_D, fontSize: 18, fontWeight: 800, margin: "0 0 8px", letterSpacing: "-.3px", color: O.ink }}>{s.title}</h3>
+                      <p style={{ fontSize: 14, color: O.sub, lineHeight: 1.55, margin: 0, maxWidth: 260, marginLeft: isMobile ? 0 : "auto", marginRight: isMobile ? 0 : "auto" }}>{s.body}</p>
                     </div>
-                    <div style={{ width: 56, height: 56, borderRadius: "50%", background: s.iconBg, display: "flex", alignItems: "center", justifyContent: "center", margin: isMobile ? "0 0 14px" : "0 auto 14px", color: s.iconC, border: `1px solid ${O.lineSoft}` }}>
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{s.icon}</svg>
-                    </div>
-                    <div style={{ fontSize: 12, fontWeight: 800, color: s.stepC, letterSpacing: ".4px", marginBottom: 8 }}>{s.step}</div>
-                    <h3 style={{ fontFamily: FONT_D, fontSize: 18, fontWeight: 800, margin: "0 0 8px", letterSpacing: "-.3px", color: O.ink }}>{s.title}</h3>
-                    <p style={{ fontSize: 14, color: O.sub, lineHeight: 1.55, margin: 0, maxWidth: 260, marginLeft: isMobile ? 0 : "auto", marginRight: isMobile ? 0 : "auto" }}>{s.body}</p>
-                  </div>
+                  </ClipUp>
                   {!isMobile && i < arr.length - 1 && (
                     <div aria-hidden="true" style={{ display: "flex", alignItems: "center", justifyContent: "center", paddingTop: 72 }}>
                       <div style={{ width: 48, height: 2, background: `linear-gradient(90deg,${O.cyan}55,${O.cyan})`, borderRadius: 2, position: "relative" }}>
@@ -90,7 +92,7 @@ export function LandingHowItWorks({ isMobile }) {
               One simple setup <span style={{ margin: "0 8px", opacity: .5 }}>·</span> Continuous visibility <span style={{ margin: "0 8px", opacity: .5 }}>·</span> Clear progress
             </div>
           </div>
-        </Reveal>
+        </ClipUp>
       </div>
     </section>
   );

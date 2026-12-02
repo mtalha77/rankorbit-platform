@@ -2,7 +2,7 @@ import { FONT_D, FONT_B, SHADOW_LG } from "../../lib/theme";
 import { O, glassPanel, sectionPad } from "../../lib/landingOcean";
 import { planLive, popularPlanId, orderPlansPopularCenter, planListPrice, planDiscountPct, formatMoney } from "../../lib/constants";
 import { Reveal } from "../Reveal";
-import { OceanEyebrow, OceanTitle } from "./landingShared";
+import { ClipUp, OceanEyebrow, OceanTitle } from "./landingShared";
 
 export function LandingPricing({ isMobile, isTab, w, user, cfg, lprice, goPlan, planBusy, planErr, billingFlag }) {
   return (
@@ -84,7 +84,7 @@ export function LandingPricing({ isMobile, isTab, w, user, cfg, lprice, goPlan, 
                 const quotaC=dark?O.cyan:(pl.id==="pro"?O.violet:O.sub);
 
                 return(
-                  <Reveal key={pl.id} delay={i*90}>
+                  <ClipUp key={pl.id} delay={i*100} style={{height:"100%"}}>
                     <div style={{
                       position:"relative",
                       height:dark&&w>=900?"auto":"100%",
@@ -181,7 +181,7 @@ export function LandingPricing({ isMobile, isTab, w, user, cfg, lprice, goPlan, 
                         </button>
                       )}
                     </div>
-                  </Reveal>
+                  </ClipUp>
                 );
               })}
             </div>
